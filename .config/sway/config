@@ -353,7 +353,11 @@ set $laptop move workspace to output eDP-1
 set $ext1  move workspace to output HDMI-A-2  # mini-HDMI on the side
 set $ext2  move workspace to output DP-1  # HDMI on docking station
 
-set $mode_workplace Workplace: (l) laptop, (b,B) beamer, (h) home, (e) EPFL
+#output eDP-1 enable res 1920x1080 pos 0 1080, \
+#output DP-1 enable res 1920x1080 pos 0 0, \
+#output HDMI-A-2 enable res 1920x1080 pos 1920 0, \
+
+set $mode_workplace Workplace: (l) laptop, (w) workstation, (b,B) beamer
 bindsym $mod+w mode "$mode_workplace"
 
 mode "$mode_workplace" {
@@ -367,27 +371,15 @@ mode "$mode_workplace" {
 		$ddc_off, \
 		mode "default"
 
-	bindsym h \
+	bindsym w \
 		output eDP-1 enable res 1920x1080 pos 0 1080, \
-		output HDMI-A-2 enable res 1920x1080 pos 0 0, \
+		output DP-1 enable res 1920x1080 pos 0 0, \
+		output HDMI-A-2 disable, \
 		$pen_on, \
 		$dpms_on, \
 		$ddc_on, \
-		$WS10,$ext1, $WS9,$ext1, $WS8,$ext1, $WS7,$laptop, $WS6,$laptop, \
-		$WS5,$ext1, $WS4,$ext1, $WS3,$ext1, $WS2,$ext1, $WS1,$ext1, \
-		mode "default"
-
-	# TODO: DP-1 or HDMI-A-2 should mirror eDP-1
-	# We otherwise don't have any screen left when disconnecting dock.
-	bindsym e \
-		output eDP-1 enable res 1920x1080 pos 3840 0, \
-		output DP-1 enable res 1920x1080 pos 0 0, \
-		output HDMI-A-2 enable res 1920x1080 pos 1920 0, \
-		$pen_off, \
-		$dpms_on, \
-		$ddc_on, \
-		$WS10,$ext1, $WS9,$ext1, $WS8,$ext1, $WS7,$ext2, $WS6,$ext1, \
-		$WS5,$ext1, $WS4,$ext1, $WS3,$ext2, $WS2,$ext2, $WS1,$ext1, \
+		$WS10,$ext2, $WS9,$ext2, $WS8,$ext2, $WS7,$laptop, $WS6,$laptop, \
+		$WS5,$ext2, $WS4,$ext2, $WS3,$laptop, $WS2,$ext2, $WS1,$ext2, \
 		mode "default"
 
 	bindsym b \
