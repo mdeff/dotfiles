@@ -26,7 +26,8 @@
 
 # Color theme for urxvt.
 # Urxvt can read ~/.Xdefaults, but without a pre-processor.
-exec xrdb -load ~/.Xresources
+# workaround: xprop as a background process, which stays connected to X11, to keep Xwayland alive (as it'd otherwise exit after some idle time and loose the database)
+exec xrdb -load ~/.Xresources && xprop -root -spy RESOURCE_MANAGER >/dev/null
 # TODO yields xkbcomp warnings in virtual terminal (seen when exiting from sway, also with startx for i3wm)
 
 #--------#
