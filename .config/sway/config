@@ -239,8 +239,16 @@ for_window [title="pdfpc - presentation .*"] move container to $WS6
 for_window [class="Tor Browser"] floating enable
 #for_window [class="Tor Browser"] floating enable resize set width 1004 px height 1102 px
 
+set $whatsapp firefox.webapp-8d8328d7-d0b1-4181-a601-5004932b499b
+
 # When opening windows initially.
 #for_window [title="htop"] layout splitv
+assign [title="^htop$"] $WS7
+assign [title="^journalctl$"] $WS7
+assign [app_id="^firefox$"] $WS2
+assign [app_id="^$whatsapp$"] $WS3
+assign [app_id="^signal$"] $WS3
+assign [app_id="^org.mozilla.Thunderbird$"] $WS3
 
 #-------------#
 # Color theme #
@@ -506,7 +514,7 @@ mode "$mode_fs_umount" {
 # Mode: open applications #
 #-------------------------#
 
-set $mode_open Programs: (I) init, (C) close all, (a,A,b,f,g,G,i,l,m,M,o,p,P,r,R,s,t,v,V,x,z)
+set $mode_open Programs: (I) init, (C) close all, (a,A,b,f,g,G,i,l,m,M,o,p,P,r,R,s,S,t,v,V,w,x,z)
 bindsym $mod+o mode "$mode_open"
 
 mode "$mode_open" {
@@ -529,10 +537,12 @@ mode "$mode_open" {
 	bindsym Shift+p exec pavucontrol,                                mode "default"
 	bindsym r       exec urxvt -e ranger /data,                      mode "default"
 	bindsym Shift+r exec rambox,                                     mode "default"
-	bindsym s       exec scribus,                                    mode "default"
+	bindsym s       exec signal-desktop,                             mode "default"
+	bindsym Shift+s exec scribus,                                    mode "default"
 	bindsym t       exec thunderbird,                                mode "default"
 	bindsym v       exec urxvt -e $EDITOR,                           mode "default"
 	bindsym Shift+v exec env QT_QPA_PLATFORM=xcb virtualbox,         mode "default"
+	bindsym w       exec gtk-launch $whatsapp,                       mode "default"
 	bindsym x       exec xournalpp,                                  mode "default"
 	bindsym z       exec zoom,                                       mode "default"
 	bindsym Escape                                                   mode "default"
@@ -541,9 +551,11 @@ mode "$mode_open" {
 
 	bindsym Shift+i \
 		$urxvt_transparent -name "scratchpad_editor" -e $EDITOR +start /data/notes/scratchpad.md, \
-		$WS7, exec urxvt -e journalctl -f, \
-		$WS3, exec rambox, exec thunderbird, \
-		$WS2, exec firefox -P browsing, \
+		exec urxvt -e journalctl -f, \
+		exec signal-desktop, \
+		exec gtk-launch $whatsapp, \
+		exec thunderbird, \
+		exec firefox -P browsing, \
 		mode "default"
 }
 
